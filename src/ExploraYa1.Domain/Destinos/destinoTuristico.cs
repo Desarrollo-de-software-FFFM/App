@@ -1,4 +1,4 @@
-﻿using JetBrains.Annotations;
+using JetBrains.Annotations;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,7 +34,7 @@ namespace ExploraYa1.Destinos
         public int CalificacionGeneral { get; set; }
 
          public Guid RegionId { get; set; }
-         public Region Region { get; set; }
+         public Region? Region { get; set; }
 
         //public Guid IdRegion { get; set; }
     }

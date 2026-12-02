@@ -1,4 +1,8 @@
 using ExploraYa1.Destinos;
+using ExploraYa1.Monitoreo;
+using ExploraYa1.Notificaciones;
+using ExploraYa1.UserProfiles;
+using ExploraYa1.Experiencias;
 using Microsoft.EntityFrameworkCore;
 using System;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
@@ -32,6 +36,15 @@ public class ExploraYa1DbContext :
 
     public DbSet<CalificacionDestino> Opiniones { get; set; }
 
+    public DbSet<Favorito> Favoritos { get; set; }
+
+    public DbSet<ApiExternaLog> ApiExternaLogs { get; set; }
+
+    public DbSet<Notificacion> Notificaciones { get; set; }
+
+    public DbSet<UserProfile> UserProfiles { get; set; }
+
+    public DbSet<Experiencia> Experiencias { get; set; }
     #region Entities from the modules
 
     /* Notice: We only implemented IIdentityProDbContext 
@@ -62,7 +75,7 @@ public class ExploraYa1DbContext :
     // Propiedad de instancia usada por el HasQueryFilter (permite cambiar por instancia de DbContext)
     private Guid? CurrentUserId { get; set; }
 
-    // Constructor principal usado en runtime (inyección de ICurrentUser)
+    // Constructor principal usado en runtime (inyecciï¿½n de ICurrentUser)
     public ExploraYa1DbContext(DbContextOptions<ExploraYa1DbContext> options, ICurrentUser currentUser)
         : base(options)
     {
@@ -70,7 +83,7 @@ public class ExploraYa1DbContext :
         CurrentUserId = _currentUser?.Id;
     }
 
-    // Constructor adicional para tiempo de diseño / migraciones (IDesignTimeDbContextFactory)
+    // Constructor adicional para tiempo de diseï¿½o / migraciones (IDesignTimeDbContextFactory)
     // Deja _currentUser nulo y CurrentUserId a null para evitar dependencias en el factory.
     public ExploraYa1DbContext(DbContextOptions<ExploraYa1DbContext> options)
         : base(options)
@@ -169,7 +182,7 @@ public class ExploraYa1DbContext :
             //.OnDelete(DeleteBehavior.Restrict);
 
             b.HasOne(r => r.Pais)
-     .WithMany(p => p.Regiones)   
+     .WithMany(p => p.Regiones)
      .HasForeignKey(r => r.PaisId)
      .OnDelete(DeleteBehavior.Restrict)
      .IsRequired();
@@ -188,7 +201,7 @@ public class ExploraYa1DbContext :
 
 
         });
-       
+
         builder.Entity<CalificacionDestino>(b =>
         {
             b.ToTable(ExploraYa1Consts.DbTablePrefix + "Calificaciones", ExploraYa1Consts.DbSchema);
@@ -199,7 +212,61 @@ public class ExploraYa1DbContext :
             b.Property(x => x.UserId).IsRequired();
         });
 
+        builder.Entity<Favorito>(b =>
+        {
+            b.ToTable(ExploraYa1Consts.DbTablePrefix + "Favoritos", ExploraYa1Consts.DbSchema);
+            b.ConfigureByConvention();
+            b.Property(x => x.DestinoTuristicoId).IsRequired();
+            b.Property(x => x.UserId).IsRequired();
+            b.HasIndex(x => new { x.UserId, x.DestinoTuristicoId }).IsUnique();
+        });
 
+        builder.Entity<ApiExternaLog>(b =>
+        {
+            b.ToTable(ExploraYa1Consts.DbTablePrefix + "ApiExternaLogs", ExploraYa1Consts.DbSchema);
+            b.HasKey(x => x.Id);
+            b.Property(x => x.NombreApi).IsRequired().HasMaxLength(64);
+            b.Property(x => x.Endpoint).IsRequired().HasMaxLength(256);
+            b.Property(x => x.MensajeError).HasMaxLength(1024);
+            b.HasIndex(x => x.FechaHora);
+            b.HasIndex(x => x.NombreApi);
+        });
+
+        builder.Entity<Notificacion>(b =>
+        {
+            b.ToTable("AppNotificaciones");
+
+            b.ConfigureByConvention();
+
+            b.Property(x => x.Titulo).IsRequired().HasMaxLength(200);
+            b.Property(x => x.Mensaje).IsRequired().HasMaxLength(2000);
+            b.Property(x => x.Leida).IsRequired();
+            b.Property(x => x.Fecha).IsRequired();
+        });
+
+
+        builder.Entity<Experiencia>(b =>
+        {
+            
+            b.ToTable(ExploraYa1Consts.DbTablePrefix + "Experiencias", ExploraYa1Consts.DbSchema);
+
+            
+            b.ConfigureByConvention();
+
+            
+            b.Property(x => x.Comentario)
+                .IsRequired()
+                .HasMaxLength(1000); 
+
+            b.Property(x => x.Valoracion)
+                .IsRequired();
+
+           
+            b.HasOne<DestinoTuristico>()
+                .WithMany() 
+                .HasForeignKey(x => x.DestinoId)
+                .OnDelete(DeleteBehavior.Cascade); 
+        });
 
 
     }
@@ -209,8 +276,8 @@ public class ExploraYa1DbContext :
     {
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseSqlServer("Server=FELIPE-NAVE12;Database=ExploraYa1;Trusted_Connection=True;TrustServerCertificate=True;");
+            optionsBuilder.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=ExploraYa1;Trusted_Connection=True;TrustServerCertificate=True;");
         }
     }
-    
+
 }

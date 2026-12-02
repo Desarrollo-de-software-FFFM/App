@@ -12,9 +12,31 @@ function configureRoutes() {
   routes.add([
       {
         path: '/',
-        name: '::Menu:Home',
+        name: 'Inicio',
         iconClass: 'fas fa-home',
         order: 1,
+        layout: eLayoutType.application,
+      },
+      {
+        path: '/favoritos',
+        name: 'Favoritos',
+        iconClass: 'fas fa-heart',
+        order: 2,
+        layout: eLayoutType.application,
+        requiredPolicy: 'ExploraYa1',
+      },
+      {
+        path: '/destinos',
+        name: 'Destinos',
+        iconClass: 'fas fa-map-marked-alt',
+        order: 3,
+        layout: eLayoutType.application,
+      },
+      {
+        path: '/viajeros',
+        name: 'Viajeros',
+        iconClass: 'fas fa-users',
+        order: 4,
         layout: eLayoutType.application,
       },
   ]);
