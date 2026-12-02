@@ -12,14 +12,14 @@ function configureRoutes() {
   routes.add([
       {
         path: '/',
-        name: '::Menu:Home',
+        name: 'Inicio',
         iconClass: 'fas fa-home',
         order: 1,
         layout: eLayoutType.application,
       },
       {
         path: '/favoritos',
-        name: '::Menu:Favoritos',
+        name: 'Favoritos',
         iconClass: 'fas fa-heart',
         order: 2,
         layout: eLayoutType.application,
@@ -27,23 +27,16 @@ function configureRoutes() {
       },
       {
         path: '/destinos',
-        name: '::Menu:Destinos',
+        name: 'Destinos',
         iconClass: 'fas fa-map-marked-alt',
         order: 3,
-        layout: eLayoutType.application,
-      },
-      {
-        path: '/experiencias',
-        name: '::Menu:Experiencias',
-        iconClass: 'fas fa-camera-retro',
-        order: 4,
         layout: eLayoutType.application,
       },
       {
         path: '/viajeros',
         name: 'Viajeros',
         iconClass: 'fas fa-users',
-        order: 5,
+        order: 4,
         layout: eLayoutType.application,
       },
   ]);

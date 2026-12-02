@@ -4,7 +4,7 @@
     <div class="card-header">
       <h1 class="card-title m-0">
         <i class="fas fa-map-marked-alt me-2"></i>
-        {{ '::Menu:Destinations' | abpLocalization }}
+        Destinos
       </h1>
     </div>
 
@@ -14,27 +14,27 @@
       <div class="search-container">
         <!-- Campo de búsqueda libre -->
         <div class="search-field">
-          <label for="search-query">{{ '::Destinations:SearchQuery' | abpLocalization }}</label>
+          <label for="search-query">Buscar destino</label>
           <input
             id="search-query"
             type="text"
             class="form-control"
             [(ngModel)]="searchParams.partialName"
             (keyup.enter)="onSearch()"
-            [placeholder]="'::Destinations:SearchPlaceholder' | abpLocalization"
+            placeholder="Ej: Buenos Aires, Madrid..."
           />
         </div>
 
         <!-- Filtro por país -->
         <div class="search-field">
-          <label for="search-country">{{ '::Destinations:Country' | abpLocalization }}</label>
+          <label for="search-country">País</label>
           <input
             id="search-country"
             type="text"
             class="form-control"
             [(ngModel)]="searchParams.country"
             (keyup.enter)="onSearch()"
-            [placeholder]="'::Destinations:CountryPlaceholder' | abpLocalization"
+            placeholder="Ej: Argentina, España..."
           />
         </div>
 
@@ -69,11 +69,11 @@
         <div class="search-actions">
           <button type="button" class="btn btn-primary" (click)="onSearch()">
             <i class="fa fa-search"></i>
-            {{ '::Search' | abpLocalization }}
+            Buscar
           </button>
           <button type="button" class="btn btn-secondary" (click)="clearSearch()">
             <i class="fa fa-times"></i>
-            {{ '::Clear' | abpLocalization }}
+            Limpiar
           </button>
         </div>
       </div>
@@ -99,7 +99,7 @@
         <!-- Indicador de carga -->
         <div *ngIf="loading" class="loading-overlay">
           <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">{{ '::Loading' | abpLocalization }}</span>
+            <span class="visually-hidden">Cargando...</span>
           </div>
         </div>
 
@@ -135,7 +135,7 @@
                 <div class="info-row">
                   <span class="info-label">
                     <i class="fa fa-globe me-2"></i>
-                    {{ '::Destinations:Country' | abpLocalization }}:
+                    País:
                   </span>
                   <span class="info-value">{{ destination.country }}</span>
                 </div>
@@ -144,7 +144,7 @@
                 <div class="info-row">
                   <span class="info-label">
                     <i class="fa fa-users me-2"></i>
-                    {{ '::Destinations:Population' | abpLocalization }}:
+                    Población:
                   </span>
                   <span class="info-value">{{ formatPopulation(destination.population) }}</span>
                 </div>
@@ -153,7 +153,7 @@
                 <div class="info-row">
                   <span class="info-label">
                     <i class="fa fa-map-pin me-2"></i>
-                    {{ '::Destinations:Coordinates' | abpLocalization }}:
+                    Coordenadas:
                   </span>
                   <span class="info-value coordinates">
                     {{ formatCoordinates(destination.latitude, destination.longitude) }}
@@ -167,10 +167,10 @@
                   type="button"
                   class="btn btn-sm btn-outline-primary"
                   (click)="openInMaps(destination)"
-                  [title]="'::Destinations:ViewOnMap' | abpLocalization"
+                  title="Ver en mapa"
                 >
                   <i class="fa fa-map-marked-alt me-1"></i>
-                  {{ '::Destinations:ViewOnMap' | abpLocalization }}
+                  Ver en mapa
                 </button>
               </div>
             </div>
@@ -180,10 +180,10 @@
         <!-- Mensaje cuando no hay resultados -->
         <div *ngIf="!loading && destinations.length === 0" class="empty-state">
           <i class="fa fa-search fa-3x mb-3"></i>
-          <h4>{{ '::Destinations:NoResults' | abpLocalization }}</h4>
-          <p>{{ '::Destinations:NoResultsMessage' | abpLocalization }}</p>
+          <h4>No se encontraron resultados</h4>
+          <p>Prueba ajustando los filtros de búsqueda.</p>
           <button type="button" class="btn btn-primary" (click)="clearSearch()">
-            {{ '::Destinations:ShowAll' | abpLocalization }}
+            Mostrar todos
           </button>
         </div>
 

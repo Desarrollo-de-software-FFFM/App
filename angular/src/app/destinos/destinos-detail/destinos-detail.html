@@ -44,7 +44,7 @@
             <small class="text-muted"><i class="fab fa-wikipedia-w"></i> Fuente: Wikipedia</small>
           </div>
           <div class="wiki-image" *ngIf="cityImage">
-            <img [src]="cityImage" alt="{{ cityDetails.name }}">
+            <img [src]="cityImage" alt="{{ cityDetails.name }}" (error)="onImageError($event)">
           </div>
         </div>
       </div>

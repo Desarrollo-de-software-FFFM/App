@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { CalificacionService } from '../../proxy/destinos-turisticos/calificacion.service';
 import { CalificacionDto } from '../../proxy/destinos/models';
 import { ConfigStateService } from '@abp/ng.core';
+import { DESTINATION_PLACEHOLDER_IMAGE } from '../destination-placeholder';
 
 @Component({
   selector: 'app-destinos-detail',
@@ -55,7 +56,7 @@ export class DestinosDetailComponent implements OnInit {
   cityDescription: string = '';
   cityImage: string = '';
 
-  readonly defaultImage = 'assets/images/destination-placeholder.svg';
+  readonly defaultImage = DESTINATION_PLACEHOLDER_IMAGE;
 
   ngOnInit(): void {
     const currentUser = this.configState.getOne('currentUser');
@@ -256,6 +257,21 @@ export class DestinosDetailComponent implements OnInit {
         console.warn('No se encontró información en Wikipedia para esta ciudad.');
       }
     });
+  }
+
+  onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement | null;
+    if (!img) {
+      return;
+    }
+
+    if (img.dataset['fallbackApplied'] === 'true' || img.src === this.defaultImage) {
+      return;
+    }
+
+    img.dataset['fallbackApplied'] = 'true';
+    img.onerror = null;
+    img.src = this.defaultImage;
   }
 
   goBack(): void {

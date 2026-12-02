@@ -2,18 +2,20 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { PagedResultDto, CoreModule } from '@abp/ng.core';
+import { PagedResultDto } from '@abp/ng.core';
 import { DestinoTuristicoService } from '../../proxy/destinos-turisticos/destino-turistico.service';
 import { CityDto, CitySearchRequestDto } from '../../proxy/destinos/models';
 import { finalize } from 'rxjs/operators';
 import { NgbPaginationModule } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from 'src/environments/environment';
 import { RouterModule, Router } from '@angular/router';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { DESTINATION_PLACEHOLDER_IMAGE } from '../destination-placeholder';
 
 @Component({
   selector: 'app-destinations-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, CoreModule, NgbPaginationModule, RouterModule],
+  imports: [CommonModule, FormsModule, NgbPaginationModule, RouterModule],
   templateUrl: './destinos-list.html',
   styleUrls: ['./destinos-list.scss'],
 })
@@ -21,6 +23,7 @@ export class DestinationsListComponent implements OnInit {
   // Inyección de dependencias usando la nueva sintaxis de inject()
   private readonly destinationService = inject(DestinoTuristicoService);
   private readonly router = inject(Router);
+  private readonly sanitizer = inject(DomSanitizer);
 
   /**
    * Lista de destinos obtenidos de la API
@@ -59,7 +62,10 @@ export class DestinationsListComponent implements OnInit {
   /**
    * Imagen por defecto cuando el destino no tiene imageUrl
    */
-  readonly defaultImage = 'assets/images/destination-placeholder.svg';
+  readonly defaultImage = DESTINATION_PLACEHOLDER_IMAGE;
+  private readonly safeDefaultImage: SafeUrl = this.sanitizer.bypassSecurityTrustUrl(
+    DESTINATION_PLACEHOLDER_IMAGE
+  );
 
   /**
    * Destinos populares locales
@@ -154,8 +160,19 @@ export class DestinationsListComponent implements OnInit {
    *
    * @param event - Evento del error de imagen
    */
-  onImageError(event: any): void {
-    event.target.src = this.defaultImage;
+  onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement | null;
+    if (!img) {
+      return;
+    }
+
+    if (img.dataset['fallbackApplied'] === 'true' || img.src === this.defaultImage) {
+      return;
+    }
+
+    img.dataset['fallbackApplied'] = 'true';
+    img.onerror = null;
+    img.src = this.defaultImage;
   }
 
   /**
@@ -215,9 +232,16 @@ export class DestinationsListComponent implements OnInit {
 
   /**
    * Devuelve la URL de la imagen de un destino.
-   * @param imageUrl - URL relativa de la imagen
+   * @param imageUrl - URL relativa o absoluta de la imagen
    */
-  getDestinationImage(imageUrl: string): string {
-    return imageUrl ? environment.apis.default.url + imageUrl : this.defaultImage;
+  getDestinationImage(imageUrl?: string | null): string | SafeUrl {
+    const trimmed = imageUrl?.trim();
+    if (!trimmed) {
+      return this.safeDefaultImage;
+    }
+    if (/^(https?:\/\/|data:)/i.test(trimmed)) {
+      return trimmed;
+    }
+    return environment.apis.default.url + trimmed;
   }
 }
