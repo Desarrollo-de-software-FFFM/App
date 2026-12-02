@@ -272,3 +272,6 @@ src/ExploraYa1.Blazor.Server.Tiered/Logs/*
 # IdentityServer temp files
 tempkey.rsa
 tempkey.jwk
+CLAUDE.md
+.claude/
+docs/superpowers/
