@@ -1,4 +1,5 @@
 using ExploraYa1.EntityFrameworkCore;
+using ExploraYa1.Eventos;
 using ExploraYa1.HealthChecks;
 using ExploraYa1.MultiTenancy;
 using Microsoft.AspNetCore.Authentication;
@@ -31,6 +32,7 @@ using Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite.Bundling;
 using Volo.Abp.AspNetCore.Mvc.UI.Theme.Shared;
 using Volo.Abp.AspNetCore.Serilog;
 using Volo.Abp.Autofac;
+using Volo.Abp.BackgroundWorkers;
 using Volo.Abp.Data;
 using Volo.Abp.Identity;
 using Volo.Abp.Localization;
@@ -212,7 +214,7 @@ public class ExploraYa1HttpApiHostModule : AbpModule
                 options.DocInclusionPredicate((docName, description) => true);
                 options.CustomSchemaIds(type => type.FullName);
 
-                // Agregar definición de seguridad 
+                // Agregar definiciÃ³n de seguridad 
                 options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
                     Description = "Ingrese el token JWT en el formato: Bearer { token }",
@@ -316,8 +318,14 @@ public class ExploraYa1HttpApiHostModule : AbpModule
         app.UseConfiguredEndpoints();
     }
 
+    public override async Task OnApplicationInitializationAsync(ApplicationInitializationContext context)
+    {
+        await base.OnApplicationInitializationAsync(context);
+        await context.AddBackgroundWorkerAsync<EventosDestinosBackgroundWorker>();
+    }
+
     // -------------------------------------------------------------
-    // Forzar ejecución de los DataSeed contributors al iniciar la API
+    // Forzar ejecuciÃ³n de los DataSeed contributors al iniciar la API
     // (esto garantiza que OpenIddict cree sus clientes y scopes)
     // -------------------------------------------------------------
     public override async Task OnPostApplicationInitializationAsync(ApplicationInitializationContext context)
