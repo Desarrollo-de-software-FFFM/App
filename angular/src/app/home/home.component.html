@@ -1,0 +1,33 @@
+<div class="row mb-3">
+  <div class="col-12">
+    <div class="card w-100">
+      <div class="card-body">
+        <h4 class="mb-2">ExploraYa - Tu Portal de Viajes</h4>
+        <p class="lead text-muted mb-4">
+          Descubre nuevos lugares, lee opiniones de otros viajeros y planifica tu próxima aventura.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+          @if (!hasLoggedIn) {
+            <a routerLink="/auth/login" class="btn btn-brand px-4 shadow-sm" role="button">
+              <i class="fas fa-sign-in-alt me-2"></i> Iniciar Sesión
+            </a>
+            <a routerLink="/auth/register" class="btn btn-outline-primary px-4 shadow-sm" role="button">
+              <i class="fas fa-user-plus me-2"></i> Registrarse
+            </a>
+          } @else {
+            <a routerLink="/account/manage" class="btn btn-brand px-4 shadow-sm" role="button">
+              <i class="fas fa-user-circle me-2"></i> Mi Perfil
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <app-destinations-list></app-destinations-list>
+  </div>
+</div>
